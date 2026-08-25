@@ -1,0 +1,42 @@
+1. Clone the repository
+   git clone https://github.com/saurav80325-create/MMHD-phase1.git
+   cd MMHD-phase1
+
+2. Install FFmpeg
+   winget install ffmpeg
+   Restart PowerShell.
+
+3. Install Python dependencies
+   python -m pip install -U yt-dlp scenedetect[opencv] openai-whisper easyocr googletrans==4.0.0-rc1
+
+4. Download a source video
+   yt-dlp "YOUTUBE_URL" -o "raw_video.%(ext)s"
+
+5. Split video into scenes
+   scenedetect -i raw_video.mp4 split-video -o dataset_clips/
+
+6. Check the generated clips
+   Open dataset_clips/ and verify .mp4 clips.
+
+7. Run the extraction pipeline
+   python src/extract.py
+
+8. Pipeline extracts 5 representations
+   Video  → original scene clip
+   Audio  → FFmpeg extracts .wav
+   Text   → Whisper transcribes speech
+   OCR    → EasyOCR detects on-screen text
+   Emoji  → rule-based mapping from transcript
+
+9. Check output
+   Open master_dataset.json.
+
+10. Validate each sample
+    Check video/audio paths, transcript, OCR, emoji and humour label.
+
+11. Important Phase-1 limitation
+    label_humor is currently hardcoded as 1.
+    Proper humour/non-humour human annotation is required later.
+
+12. Advanced phase
+    Add Hindi support/translation and scale the dataset to 1,000+ and eventually 6,000+ samples.
